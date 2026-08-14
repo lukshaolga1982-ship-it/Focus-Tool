@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f1e7">
+  <meta name="description" content="A calm, gamified space for focus, tasks and daily progress.">
+  <title>Focus Tool</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="assets/lavender-sprig.png" alt=""><span>Focus Tool</span><i>⌁</i></div>
+  <div class="datetime"><time id="todayDate"></time><b></b><time id="liveClock"></time></div>
+  <button class="outline" id="profileBtn">◯ Profile</button>
+</header>
+<main class="dashboard">
+  <aside class="leftcol">
+    <section class="card hello"><img src="assets/profile-avatar.png" alt="Profile portrait"><div><h2>Hello, <span id="helloName">Emma</span> ✦</h2><p>Let’s make today meaningful.</p><span class="level-chip">Level <b id="helloLevel">1</b></span></div></section>
+    <section class="card thoughts"><h3>What am I thinking about today? ♡</h3><textarea id="thought" maxlength="280" placeholder="Write freely…"></textarea><small><span id="thoughtCount">0</span>/280</small><img src="assets/purple-floral-corner.png" alt=""></section>
+    <section class="card calendar" id="calendarSection"><div class="calhead"><button id="prevMonth">‹</button><h3 id="monthTitle"></h3><button id="nextMonth">›</button></div><div class="week"><b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b></div><div class="days" id="calendarDays"></div></section>
+  </aside>
+  <section class="centercol">
+    <section class="card mood"><h3>How do you feel today?</h3><div id="moodList"></div></section>
+    <section class="card wins"><h2>Today’s little wins <img src="assets/green-leaf-branch.png" alt=""></h2><div class="thead"><b>Task</b><b>Category</b><b>Priority</b></div><div class="task-list" id="taskList"></div><button class="primary add" id="addTaskBtn">＋ Add Task</button><img class="bouquet" src="assets/mixed-wildflower-bouquet.png" alt=""></section>
+  </section>
+  <aside class="rightcol">
+    <section class="card timer" id="timerSection"><h2>My focus</h2><div class="tabs"><button data-mode="focus" class="active">Focus</button><button data-mode="short">Short</button><button data-mode="long">Long</button></div><div class="clock"><img src="assets/focus-floral-wreath.png" alt=""><time id="timerClock">25:00</time></div><p id="timerCaption">🌿 25 min focus session</p><div class="timer-actions"><button class="primary" id="timerToggle">▶ Start</button><button class="round" id="timerReset" aria-label="Reset timer">↻</button></div></section>
+    <section class="card efficiency"><h3>Daily Efficiency 🌿</h3><div class="effbody"><div class="ring" id="effRing"><b id="effValue">—</b></div><div class="metrics"><label>✓ Tasks completed <span id="taskMetric">0/0</span><i><b id="taskBar"></b></i></label><label>◷ Focus sessions <span id="sessionMetric">0</span><i><b id="sessionBar"></b></i></label><label>☕ Focus minutes <span id="minuteMetric">0</span><i><b id="minuteBar"></b></i></label></div></div></section>
+    <section class="card points"><div><small>Points</small><b id="points">0</b></div><div><small>Level</small><b id="level">1</b></div><div class="reward"><small>To next reward</small><span id="xp">0/150 XP</span><i><b id="xpBar"></b></i></div><img src="assets/reward-gift.png" alt="Next reward"></section>
+  </aside>
+</main>
+<nav class="mobile-nav"><button data-scroll="wins">☷<span>Today</span></button><button data-scroll="timerSection">◷<span>Focus</span></button><button data-scroll="calendarSection">▦<span>Calendar</span></button><button id="mobileProfile">☺<span>Profile</span></button></nav>
+<div class="modalback hidden" id="taskModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle"><button class="modalx" data-close="taskModal">×</button><h2 id="taskModalTitle">Add a little win</h2><label>Task<input id="taskTitle" maxlength="120" placeholder="What would you like to accomplish?"></label><div class="formrow"><label>Category<select id="taskCategory"><option>Planning</option><option>Work</option><option>Personal</option><option>Wellness</option><option>Home</option><option>Growth</option></select></label><label>Priority<select id="taskPriority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label></div><button class="primary wide" id="saveTask">Add to my day</button></section></div>
+<div class="modalback hidden" id="profileModal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><button class="modalx" data-close="profileModal">×</button><h2 id="profileTitle">My quiet corner</h2><div class="profile-row"><img src="assets/profile-avatar.png" alt=""><label>Your name<input id="profileName" maxlength="40"></label></div><div class="profile-stats"><span><b id="profilePoints">0</b> points</span><span><b id="profileSessions">0</b> sessions</span><span><b id="profileTasks">0</b> tasks today</span></div><div class="danger"><div><b>Reset demo</b><p>Remove tasks, profile, thoughts, sessions and points.</p></div><button id="resetOpen">Reset</button></div></section></div>
+<div class="modalback hidden" id="resetModal"><section class="modal" role="dialog" aria-modal="true"><button class="modalx" data-close="resetModal">×</button><h2>Reset everything?</h2><p>This removes all Focus Tool data stored in this browser.</p><div class="actions"><button class="outline" data-close="resetModal">Cancel</button><button class="dangerbtn" id="resetConfirm">Reset everything</button></div></section></div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"><img src="assets/achievement-popper.png" alt=""><div><b>Wonderful!</b><p id="toastText"></p></div><button id="toastClose">×</button></div>
+<script src="js/app.js" defer></script>
+</body>
+</html>
